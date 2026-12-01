@@ -80,7 +80,7 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
 #cred{position:fixed;inset:0;z-index:15;background:#000;display:none;opacity:1;transition:opacity 1.2s ease;overflow:hidden}#cred.on{display:block}
 .cphoto{position:absolute;left:0;top:0;bottom:0;width:56%;display:flex;align-items:center;justify-content:center;background:#000}
 .cframe{position:relative;overflow:hidden;aspect-ratio:4/3;width:min(90%,calc(72vh * 1.3333));background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 70px rgba(0,0,0,.85)}
-.cp{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease;filter:contrast(1.08) saturate(1.18)}.cp.kb{animation:kb 5.8s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cp{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease;filter:contrast(1.08) saturate(1.18)}.cp.kb{animation:kb 7.8s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 .cvig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72));pointer-events:none}
 .cgrain{position:absolute;inset:-20%;opacity:.16;mix-blend-mode:overlay;pointer-events:none;animation:gr .5s steps(4) infinite}@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
 .cfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.cfl.go{animation:cfl .28s ease-out}@keyframes cfl{0%{opacity:.34}100%{opacity:0}}
@@ -741,19 +741,21 @@ async function startCredits(){if(CRD.on)return;CRD.on=true;document.documentElem
   const ph=await credPhotos();CRD.photos=ph.length?ph:credPlaceholders();CRD.pi=0;
   cs.innerHTML=credBuild();el.style.opacity=1;el.classList.add('on');
   const ch=el.querySelector('.ctext').clientHeight,H=cs.scrollHeight,speed=24;   // velocidad fija (px/s): despacio y constante; la canción dura 1 minuto y los créditos siguen en silencio
-  CRD.y0=ch;CRD.y=ch;CRD.last=performance.now();CRD.hold=0;CRD.k=1;
+  CRD.y0=ch;CRD.y=ch;CRD.last=performance.now();CRD.pend=0;CRD.touching=false;
   const sd=song.duration,total=H+ch,D=(isFinite(sd)&&sd>60)?Math.max(60,sd-3-2):total/24,spd=total/D;   // con canción: los créditos terminan junto a ella; sin canción: velocidad fija
   const step=now=>{if(!CRD.on)return;const dt=Math.min(.1,(now-CRD.last)/1000);CRD.last=now;
-    CRD.k=now<CRD.hold?0:Math.min(1,CRD.k+dt/.6);   // si acabas de mover la rueda, se pausa el avance; luego vuelve a su velocidad normal poco a poco
-    CRD.y-=spd*CRD.k*dt;if(CRD.y>CRD.y0)CRD.y=CRD.y0;
+    if(!CRD.touching)CRD.y-=spd*dt;   // el avance automático nunca se detiene: al soltar la rueda no hay ninguna espera
+    const take=CRD.pend*(1-Math.exp(-dt/.14));CRD.pend-=take;CRD.y-=take;   // la rueda se aplica suavizada (inercia corta), no a saltos
+    if(CRD.y>CRD.y0){CRD.y=CRD.y0;if(CRD.pend<0)CRD.pend=0}
     cs.style.transform='translate3d(0,'+CRD.y+'px,0)';if(CRD.y<-H-30){endCredits();return}CRD.raf=requestAnimationFrame(step)};
-  CRD.mv=dy=>{CRD.y-=dy;if(CRD.y>CRD.y0)CRD.y=CRD.y0;CRD.hold=performance.now()+650;CRD.k=0};
-  CRD.raf=requestAnimationFrame(step);credPhotoShow();clearInterval(CRD.timer);CRD.timer=setInterval(credPhotoShow,5000)}
+  CRD.mv=dy=>{CRD.pend=Math.max(-500,Math.min(500,CRD.pend+dy*.3))};   // ganancia baja: cuesta un poco más moverlos
+  CRD.drag=dy=>{CRD.y-=dy;if(CRD.y>CRD.y0)CRD.y=CRD.y0};
+  CRD.raf=requestAnimationFrame(step);credPhotoShow();clearInterval(CRD.timer);CRD.timer=setInterval(credPhotoShow,7000)}
 function endCredits(){if(!CRD.on)return;CRD.on=false;cancelAnimationFrame(CRD.raf);clearInterval(CRD.timer);const el=document.getElementById('cred');el.style.opacity=0;
   if(CS){const f=setInterval(()=>{CS.volume=Math.max(0,CS.volume-.08);if(CS.volume<=.01){clearInterval(f);CS.pause()}},120)}
   setTimeout(()=>{if(CRD.on)return;el.classList.remove('on');document.documentElement.classList.remove('credits');document.getElementById('boot').classList.remove('out');document.getElementById('credpill').style.display='block';A.preload='auto';try{A.load()}catch(e){}AFTER.splice(0).forEach(f=>f());rebuild();refreshStats()},1250)}
-document.getElementById('cred').addEventListener('wheel',e=>{if(!CRD.on||!CRD.mv)return;e.preventDefault();CRD.mv((e.deltaMode===1?32:1)*e.deltaY*.9)},{passive:false});
-let crdTy=null;document.getElementById('cred').addEventListener('touchstart',e=>{crdTy=e.touches[0].clientY},{passive:true});document.getElementById('cred').addEventListener('touchmove',e=>{if(!CRD.on||!CRD.mv||crdTy==null)return;const y=e.touches[0].clientY;CRD.mv(crdTy-y);crdTy=y},{passive:true});document.getElementById('cred').addEventListener('touchend',()=>{crdTy=null},{passive:true});
+window.addEventListener('wheel',e=>{if(!document.documentElement.classList.contains('credits')||!CRD.on||!CRD.mv)return;e.preventDefault();CRD.mv((e.deltaMode===1?32:e.deltaMode===2?600:1)*e.deltaY)},{passive:false,capture:true});   // la rueda mueve los créditos con el mouse en cualquier parte de la página
+let crdTy=null;document.getElementById('cred').addEventListener('touchstart',e=>{crdTy=e.touches[0].clientY;CRD.touching=true},{passive:true});document.getElementById('cred').addEventListener('touchmove',e=>{if(!CRD.on||!CRD.mv||crdTy==null)return;const y=e.touches[0].clientY;if(CRD.drag)CRD.drag(crdTy-y);crdTy=y},{passive:true});document.getElementById('cred').addEventListener('touchend',()=>{crdTy=null;CRD.touching=false},{passive:true});
 document.getElementById('cskip').onclick=endCredits;document.getElementById('credpill').onclick=startCredits;
 ['pointerup','click','touchend'].forEach(ev=>addEventListener(ev,()=>{if(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)CS.play().catch(()=>{})},{passive:true}));   // solo si el navegador bloqueó el sonido: el toque arranca la canción de los créditos, nada más
 setInterval(()=>{const h=document.getElementById('chint');if(h)h.style.display=(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)?'block':'none'},600);
