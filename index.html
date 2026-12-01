@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>(function(){try{if(location.hash==='#creditos'||Date.now()>=new Date('2026-11-29T06:00:00-05:00').getTime())document.documentElement.classList.add('credits')}catch(e){}})()</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Red de invitados</title>
@@ -76,6 +77,26 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
 .gotxt{font:700 clamp(38px,17vw,150px) "Cinzel",serif;letter-spacing:.08em;color:#fff;text-shadow:0 0 28px #f0b45a,0 0 90px #f0b45a;animation:goSlam .7s cubic-bezier(.2,.9,.2,1) both,goJit .14s steps(2) 8 .7s}
 @keyframes goSlam{0%{transform:scale(3.4);filter:blur(16px);opacity:0}100%{transform:scale(1);filter:blur(0);opacity:1}}@keyframes goJit{50%{transform:translate(3px,-3px)}}
 @media (prefers-reduced-motion:reduce){.gotxt{animation:none}#go.on{animation-duration:2.4s}#rbtn{animation:none}}
+#cred{position:fixed;inset:0;z-index:15;background:#000;display:none;opacity:1;transition:opacity 1.2s ease;overflow:hidden}#cred.on{display:block}
+.cphoto{position:absolute;left:0;top:0;bottom:0;width:56%;display:flex;align-items:center;justify-content:center;background:#000}
+.cframe{position:relative;overflow:hidden;aspect-ratio:4/3;width:min(90%,calc(72vh * 1.3333));background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 70px rgba(0,0,0,.85)}
+.cp{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease;filter:contrast(1.08) saturate(1.18)}.cp.kb{animation:kb 3.8s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cvig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72));pointer-events:none}
+.cgrain{position:absolute;inset:-20%;opacity:.16;mix-blend-mode:overlay;pointer-events:none;animation:gr .5s steps(4) infinite}@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
+.cfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.cfl.go{animation:cfl .28s ease-out}@keyframes cfl{0%{opacity:.34}100%{opacity:0}}
+.ctext{position:absolute;right:0;top:0;bottom:0;width:44%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 15%,#000 85%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 15%,#000 85%,transparent 100%)}
+.cscroll{position:absolute;left:0;right:0;top:0;padding:0 22px;text-align:center;will-change:transform}
+.ctitle{margin:0 0 90px}.ctitle b{display:block;font:700 clamp(28px,4.4vw,54px) "Cinzel",serif;letter-spacing:.1em;color:#f0b45a;text-shadow:0 0 30px rgba(240,180,90,.55)}.ctitle small{display:block;margin-top:14px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.3em;color:#b3a58c}
+.csec{font:700 12px "Cinzel",serif;letter-spacing:.34em;color:#f0b45a;margin:78px 0 38px;line-height:1.7}
+.cit{margin:0 0 66px}.cit small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#b3a58c;text-transform:uppercase;line-height:1.6}.cit b{display:block;margin-top:7px;font:700 clamp(17px,2.9vw,28px) "Cinzel",serif;letter-spacing:.2em;line-height:1.55;color:#f5eee0;text-transform:uppercase}.cit i{display:block;margin-top:9px;font:italic 400 15px "Jost",sans-serif;letter-spacing:.16em;color:#f0b45a}
+.cfine{margin:84px 0 70px;font:400 11px "IBM Plex Mono",monospace;letter-spacing:.16em;line-height:2;color:#8f8470}
+.cdir{margin:30px 0 140px}.cdir small{display:block;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.4em;color:#b3a58c}.cdir b{display:block;margin-top:16px;font:700 clamp(46px,9vw,96px) "Cinzel",serif;letter-spacing:.12em;color:#fff;text-shadow:0 0 34px #f0b45a,0 0 90px rgba(240,180,90,.6)}
+#cskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;padding:8px 12px;background:rgba(8,8,8,.6);border:1px solid var(--line);color:var(--cy);font:600 10px "Cinzel",serif;letter-spacing:.16em;border-radius:0}
+#chint{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;z-index:3;font:10px "IBM Plex Mono",monospace;letter-spacing:.2em;color:var(--mu);opacity:.85;pointer-events:none}
+#credpill{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:4;display:none;padding:8px 12px;background:rgba(8,8,8,.7);border:1px solid var(--line);color:var(--cy);font:700 10px "Cinzel",serif;letter-spacing:.14em;border-radius:0}
+@media (max-aspect-ratio:1/1){.ctext{left:0;right:0;top:0;bottom:50%;width:auto}.cphoto{left:0;right:0;top:50%;bottom:0;width:auto}.cframe{width:min(94%,calc(38vh * 1.3333))}.csec{margin:64px 0 34px}.cit{margin-bottom:50px}}
+@media (prefers-reduced-motion:reduce){.cgrain,.cp.kb{animation:none}.cfl.go{animation:none}}
+html.credits body>*{display:none!important}html.credits body>#cred{display:block!important}
 .stats{display:flex;gap:8px}.stats div{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:8px 4px;font-size:10px;color:var(--mu)}.stats b{display:block;font-size:20px;color:var(--cy)}
 #caption{position:fixed;left:0;right:0;bottom:calc(8% + env(safe-area-inset-bottom,0px));text-align:center;z-index:2;font-family:"Cinzel",sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.2em;color:var(--cy);text-shadow:0 0 14px var(--cy);opacity:0;transition:opacity .3s;padding:0 16px}
 #caption.on{opacity:1}
@@ -109,6 +130,8 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
 <div id="tabs"><button id="tp">MI PERFIL</button><button id="tm">MI MENSAJE</button></div>
 <div id="wl"><div class="wbox mini"><div class="whead"><b>TU MENSAJE</b><span></span><button id="wx" aria-label="Cerrar">✕</button></div><div id="wbody"></div></div></div>
 <div id="rdy"><div class="rbox"><div class="rt">PROYECTO X</div><div class="rq" id="rq">¿LISTO?</div><button id="rbtn">READY</button><div class="rs" id="rs"></div></div></div>
+<div id="cred"><div class="cphoto"><div class="cframe"><div class="cp"></div><div class="cp"></div><div class="cvig"></div><div class="cgrain" id="cgr"></div><div class="cfl" id="cfl"></div></div></div><div class="ctext"><div class="cscroll" id="cs"></div></div><button id="cskip">SALTAR ▸</button><div id="chint">TOCA PARA ACTIVAR EL SONIDO</div></div>
+<button id="credpill">▶ CRÉDITOS</button>
 <div id="boot"><div class="bt">PROYECTO X</div><div class="bs">RED DE INVITADOS · 28 NOV</div><div class="bm" id="bl"></div><button id="bgo">INICIAR</button><div class="bn">con sonido</div></div>
 <div id="go"><div class="gotxt">EMPIEZA</div></div>
 <div id="caption"></div>
@@ -119,13 +142,13 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
   <button class="cancel" id="useFile">La cámara no abre: usar la cámara del sistema</button>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 // ---------- almacenamiento (con respaldo en memoria) ----------
 const KEY='cumple-red-v7';
-let SAL=[],cloudSal=null,cloudReady=false,cloud=null,cloudMsgs=null,lastSent={},deferRebuild=false,memMe=null,memUndo=false;
+let SAL=[],cloudSal=null,cloudReady=false,cloudSettled=false,cloud=null,cloudMsgs=null,lastSent={},deferRebuild=false,memMe=null,memUndo=false;
 let mem=null;
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return mem}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}mem=S;syncOut()}
@@ -344,6 +367,7 @@ const P=n=>{const bx=n.x*W+Math.sin(T*.0007+n.ph)*5,by=n.y*H+Math.cos(T*.0006+n.
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function clipImg(src,x,y,r,a){const im=getImg(src);if(!im.complete||!im.naturalWidth)return;ctx.save();ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.drawImage(im,x-r,y-r,2*r,2*r);ctx.restore()}
 function frame(t){
+  if(document.documentElement.classList.contains('credits')){requestAnimationFrame(frame);return}
   T=t;stepCore(t);pu+=(pulseNow()-pu)*.6;ctx.clearRect(0,0,W,H);
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(255,255,255,.035)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=W;x+=GS){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}for(let y=0;y<=H;y+=GS){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}ctx.stroke();
@@ -527,11 +551,11 @@ function updateCD(){const el=document.getElementById('cd');if(!el)return;const m
   const t=Math.floor(ms/1000),q=n=>String(n).padStart(2,'0'),u=[[Math.floor(t/86400),'DÍAS'],[Math.floor(t%86400/3600),'HRS'],[Math.floor(t%3600/60),'MIN'],[t%60,'SEG']];
   el.innerHTML=u.map(x=>`<div><b>${q(x[0])}</b><small>${x[1]}</small></div>`).join('<i>:</i>')}
 const SRC=['musica/track.mp3','track.mp3','musica/Track.mp3','Track.mp3'];let si=0;const A=new Audio(SRC[0]),VOLX=.8;
-A.loop=true;A.volume=0;A.preload='auto';
+A.loop=true;A.volume=0;A.preload=document.documentElement.classList.contains('credits')?'none':'auto';
 let muted=false,playing=false,failed=false;const snd=document.getElementById('snd');
 function sndLabel(){snd.textContent=failed?'♪ SIN ARCHIVO':muted?'♪ OFF':playing?'♪ ON':'♪ ACTIVAR'}
 A.addEventListener('playing',()=>{playing=true;sndLabel()});A.addEventListener('pause',()=>{playing=false;sndLabel()});A.addEventListener('error',()=>{if(si<SRC.length-1){si++;A.src=SRC[si];A.load();return}failed=true;sndLabel()});
-function tryPlay(){if(muted||failed||!A.paused)return;const pr=A.play();if(pr&&pr.catch)pr.catch(()=>{})}
+function tryPlay(){if(muted||failed||!A.paused||document.documentElement.classList.contains('credits'))return;const pr=A.play();if(pr&&pr.catch)pr.catch(()=>{})}
 ['pointerup','click','touchend','keydown'].forEach(ev=>addEventListener(ev,tryPlay,{passive:true}));
 snd.onclick=()=>{if(failed){failed=false;si=0;A.src=SRC[0];A.load();tryPlay();sndLabel();return}if(!playing&&!muted){tryPlay();return}muted=!muted;if(muted)setTimeout(()=>{if(muted)A.pause()},1300);else tryPlay();sndLabel()};
 function music(k){}
@@ -541,7 +565,7 @@ const boot=document.getElementById('boot'),bgo=document.getElementById('bgo'),bl
 setTimeout(()=>bl.insertAdjacentHTML('beforeend','<div>&gt; Red lista.</div>'),2150);
 setTimeout(()=>bgo.classList.add('on'),2500);
 boot.onclick=()=>{tryPlay();boot.classList.add('out')};
-try{const pr=A.play();if(pr&&pr.then)pr.then(()=>boot.classList.add('out')).catch(()=>{})}catch(e){}
+if(!document.documentElement.classList.contains('credits'))try{const pr=A.play();if(pr&&pr.then)pr.then(()=>boot.classList.add('out')).catch(()=>{})}catch(e){}
 setInterval(()=>{if(A.paused)return;const tgt=muted?0:VOLX,v=A.volume,nv=v<tgt?Math.min(tgt,v+.02):Math.max(tgt,v-.02);if(nv!==v)A.volume=nv},60);
 // ---------- nube (Firebase): las confirmaciones se guardan y se ven en todos los dispositivos
 const FB={apiKey:"AIzaSyBZPh0vWGi5wd85xC3eOLXykHBtQQDec7Q",authDomain:"xproject-61af2.firebaseapp.com",projectId:"xproject-61af2",storageBucket:"xproject-61af2.firebasestorage.app",messagingSenderId:"230354675245",appId:"1:230354675245:web:61dd4de7416dc093187aa4"};
@@ -657,7 +681,7 @@ function applyEstado(e,initial){const prev=EV.fase;EV=e;
   if(e.fase==='go'){if(prev!=='go')startGo(!initial||(Date.now()-e.ts<8000))}else if(prev==='go')stopGo();
   updateReadyUI();refreshEvent()}
 function setFase(f){const ronda=f==='listo'?EV.ronda+1:EV.ronda;
-  if(cloudEv)cloudEv.doc('estado').set({fase:f,ronda,ts:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});else applyEstado({fase:f,ronda,ts:Date.now()},false)}
+  if(cloudEv)cloudEv.doc('estado').set({fase:f,ronda,ts:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>applyEstado({fase:f,ronda,ts:Date.now()},false));else applyEstado({fase:f,ronda,ts:Date.now()},false)}   // si Firebase rechaza la orden (reglas/conexión), la tablet igual corre la secuencia por su cuenta
 function myAttending(){if(ADMIN)return null;const g=guests.find(x=>x.id===myId());return g&&epochOf(g.id)?g:null}
 function updateReadyUI(){const el=document.getElementById('rdy'),g=myAttending();if(EV.fase!=='listo'||!g){el.classList.remove('on');return}
   const done=READY[g.id]===EV.ronda;el.classList.add('on');document.getElementById('rq').textContent=done?'LISTO ✓':'¿LISTO?';document.getElementById('rbtn').style.display=done?'none':'inline-block';
@@ -674,7 +698,55 @@ function subEvento(fsd){const col=fsd.collection('evento');cloudEv=col;
   col.onSnapshot(snap=>{const init=evInit;evInit=false;snap.docChanges().forEach(ch=>{if(ch.type==='removed')return;const id=ch.doc.id,d=ch.doc.data({serverTimestamps:'estimate'});
     if(id==='estado')applyEstado({fase:d.fase,ronda:d.ronda||0,ts:d.ts&&d.ts.toMillis?d.ts.toMillis():Date.now()},init);else if(id.startsWith('listo_'))READY[d.by]=d.ronda});
     updateReadyUI();refreshEvent()},()=>{cloudEv=null})}
-function startCloud(){if(typeof firebase==='undefined')return;
+// ---------- CRÉDITOS (estilo "Una noche loca"): fotos a un lado, créditos subiendo al otro. Se activan solos desde CREDITS_FROM o con #creditos
+const credWanted=()=>document.documentElement.classList.contains('credits');   // se activa solo desde el 29 de nov, 6 a. m. (hora de Colombia), o con #creditos (ver el script del <head>)
+const CRD={on:false,raf:0,timer:0,t0:0,y0:0,photos:[],pi:0,layer:0};
+let CS=null;const AFTER=[];function afterCredits(fn){if(document.documentElement.classList.contains('credits'))AFTER.push(fn);else fn()}
+const CREDITS_LIST={went:[],far:[],miss:[]};   // opcional: nombres o apodos, en el orden en que quieres que salgan (si lo llenas, manda sobre Firebase)
+function credBuild(){const reg=S.reg,has=Object.keys(reg).some(k=>reg[k]&&(reg[k].confirmedAt||reg[k].declinedAt||reg[k].arrivedAt));
+  const went=[],far=[],miss=[];
+  guests.forEach((g,i)=>{const r=has?(reg[g.id]||{}):(i%7===5?{declinedAt:1}:i%9===8?{}:{confirmedAt:1000+i,arrivedAt:i%2?2000+i:null});   // sin registros (vista previa): datos de ejemplo
+    if(r.declinedAt)far.push(g);else if(r.arrivedAt||r.confirmedAt)went.push({g,t:r.arrivedAt||r.confirmedAt+1e12});else miss.push(g)});
+  went.sort((a,b)=>a.t-b.t);
+  const L=CREDITS_LIST;
+  if(L.went.length||L.far.length||L.miss.length){const pick=a=>a.map(x=>{const f=findGuests(x)[0];return f?f.g:{name:x,aliases:[]}});went.length=far.length=miss.length=0;pick(L.went).forEach(g=>went.push({g}));pick(L.far).forEach(g=>far.push(g));pick(L.miss).forEach(g=>miss.push(g))}
+  else if(!has){went.length=far.length=miss.length=0;guests.forEach(g=>went.push({g}))}
+  const it=g=>`<div class="cit"><b>${esc(g.name)}</b>${g.aliases&&g.aliases[0]?`<i>“${esc(g.aliases[0])}”</i>`:''}</div>`;
+  let h='<div class="ctitle"><b>PROYECTO X</b><small>28 DE NOVIEMBRE DE 2026</small></div>';
+  if(went.length){h+='<div class="csec">PROTAGONIZADA POR</div>'+went.map(w=>it(w.g)).join('')}
+  if(far.length){h+='<div class="csec">CON LA PARTICIPACIÓN ESPECIAL,<br>A DISTANCIA, DE</div>'+far.map(it).join('')}
+  if(miss.length){h+='<div class="csec">SE BUSCA</div>'+miss.map(it).join('')}
+  h+='<div class="cdir"><small>DIRIGIDA POR</small><b>JULIÁN</b></div>';return h}
+function credPlaceholders(){return Array.from({length:10},(_,i)=>{const c=document.createElement('canvas');c.width=800;c.height=600;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,800,600);gr.addColorStop(0,'hsl('+(i*37%360)+',55%,22%)');gr.addColorStop(1,'hsl('+((i*37+70)%360)+',60%,10%)');g.fillStyle=gr;g.fillRect(0,0,800,600);
+  g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.arc(300+i*18,300,120,0,7);g.arc(520-i*12,330,95,0,7);g.fill();return c.toDataURL('image/jpeg',.8)})}
+async function credPhotos(){const ex=['jpg','webp','png','jpeg'];
+  const one=i=>new Promise(res=>{let k=0;const im=new Image();im.onload=()=>res(im.src);im.onerror=()=>{k++;if(k<ex.length)im.src='creditos/'+i+'.'+ex[k];else res(null)};im.src='creditos/'+i+'.'+ex[0]});
+  const all=await Promise.race([Promise.all(Array.from({length:60},(_,i)=>one(i+1))),new Promise(r=>setTimeout(()=>r([]),6000))]);
+  const out=[];for(const u of all){if(!u)break;out.push(u)}return out}
+function credPhotoShow(){if(!CRD.photos.length)return;const url=CRD.photos[CRD.pi%CRD.photos.length];CRD.pi++;const L=document.querySelectorAll('#cred .cp'),nx=L[CRD.layer],pv=L[1-CRD.layer];
+  nx.style.backgroundImage='url("'+url+'")';nx.classList.remove('kb');void nx.offsetWidth;nx.classList.add('kb');nx.style.opacity=1;pv.style.opacity=0;CRD.layer=1-CRD.layer;
+  const f=document.getElementById('cfl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+function credSong(){if(CS)return CS;CS=new Audio('musica/creditos.mp3');CS.preload='auto';CS.volume=.9;CS.addEventListener('error',()=>{if(!CS.dataset.alt){CS.dataset.alt='1';CS.src='musica/credits.mp3'}else CS.dataset.bad='1'});return CS}
+async function startCredits(){if(CRD.on)return;CRD.on=true;document.documentElement.classList.add('credits');const el=document.getElementById('cred'),cs=document.getElementById('cs');
+  document.getElementById('credpill').style.display='none';
+  const song=credSong();try{song.currentTime=0;song.volume=.9}catch(e){}song.play().catch(()=>{});
+  const gc=document.createElement('canvas');gc.width=gc.height=96;const gx=gc.getContext('2d'),im=gx.createImageData(96,96);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}gx.putImageData(im,0,0);document.getElementById('cgr').style.backgroundImage='url('+gc.toDataURL()+')';
+  for(let i=0;i<45&&!cloudSettled;i++)await new Promise(r=>setTimeout(r,100));   // espera la primera lectura de Firebase (máx. 3 s)
+  await new Promise(r=>{if(song.readyState>=1||song.dataset.bad)r();else{song.addEventListener('loadedmetadata',r,{once:true});song.addEventListener('error',r,{once:true});setTimeout(r,2500)}});
+  const ph=await credPhotos();CRD.photos=ph.length?ph:credPlaceholders();CRD.pi=0;
+  cs.innerHTML=credBuild();el.style.opacity=1;el.classList.add('on');
+  const ch=el.querySelector('.ctext').clientHeight,H=cs.scrollHeight,speed=24;   // velocidad fija (px/s): despacio y constante; la canción dura 1 minuto y los créditos siguen en silencio
+  CRD.t0=performance.now();CRD.y0=ch;
+  const step=now=>{if(!CRD.on)return;const y=CRD.y0-speed*(now-CRD.t0)/1000;cs.style.transform='translate3d(0,'+y+'px,0)';if(y<-H-30){endCredits();return}CRD.raf=requestAnimationFrame(step)};
+  CRD.raf=requestAnimationFrame(step);credPhotoShow();clearInterval(CRD.timer);CRD.timer=setInterval(credPhotoShow,3000)}
+function endCredits(){if(!CRD.on)return;CRD.on=false;cancelAnimationFrame(CRD.raf);clearInterval(CRD.timer);const el=document.getElementById('cred');el.style.opacity=0;
+  if(CS){const f=setInterval(()=>{CS.volume=Math.max(0,CS.volume-.08);if(CS.volume<=.01){clearInterval(f);CS.pause()}},120)}
+  setTimeout(()=>{if(CRD.on)return;el.classList.remove('on');document.documentElement.classList.remove('credits');document.getElementById('boot').classList.remove('out');document.getElementById('credpill').style.display='block';A.preload='auto';try{A.load()}catch(e){}AFTER.splice(0).forEach(f=>f());rebuild();refreshStats()},1250)}
+document.getElementById('cskip').onclick=endCredits;document.getElementById('credpill').onclick=startCredits;
+['pointerup','click','touchend'].forEach(ev=>addEventListener(ev,()=>{if(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)CS.play().catch(()=>{})},{passive:true}));   // solo si el navegador bloqueó el sonido: el toque arranca la canción de los créditos, nada más
+setInterval(()=>{const h=document.getElementById('chint');if(h)h.style.display=(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)?'block':'none'},600);
+if(credWanted())startCredits();
+function startCloud(){if(typeof firebase==='undefined'){cloudSettled=true;return}
   try{firebase.initializeApp(FB);
     firebase.auth().signInAnonymously().then(()=>{const fsd=firebase.firestore(),col=fsd.collection('reg');
       const bootReg={};for(const k in S.reg)bootReg[k]=JSON.stringify(S.reg[k]);let first=true;
@@ -682,12 +754,12 @@ function startCloud(){if(typeof firebase==='undefined')return;
         if(first){first=false;const seen=new Set();   // primera lectura: la nube manda; la caché vieja del navegador no resucita registros liberados
           chs.forEach(c=>{const id=c.doc.id,d=c.doc.data();seen.add(id);if(!(id in bootReg)||JSON.stringify(S.reg[id])===bootReg[id])S.reg[id]=d;lastSent[id]=JSON.stringify(d)});
           for(const id of Object.keys(bootReg))if(!seen.has(id)&&JSON.stringify(S.reg[id])===bootReg[id])delete S.reg[id];
-          cloudReady=true;syncOut()}
+          cloudReady=true;cloudSettled=true;syncOut()}
         else chs.forEach(c=>{const id=c.doc.id;if(c.type==='removed'){delete S.reg[id];delete lastSent[id]}else{S.reg[id]=c.doc.data();lastSent[id]=JSON.stringify(S.reg[id])}});
         try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-        if(traveler)deferRebuild=true;else rebuild();refreshStats()},()=>{cloud=null});
-      cloud=col;syncOut();subMsgs(fsd);subSal(fsd);subEvento(fsd)}).catch(()=>{cloud=null})}catch(e){cloud=null}}
-startCloud();
+        if(traveler)deferRebuild=true;else rebuild();refreshStats()},()=>{cloud=null;cloudSettled=true});
+      cloud=col;syncOut();afterCredits(()=>{subMsgs(fsd);subSal(fsd);subEvento(fsd)})}).catch(()=>{cloud=null;cloudSettled=true})}catch(e){cloud=null;cloudSettled=true}}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',startCloud);else startCloud();
 setInterval(()=>{const d=new Date(),q=n=>String(n).padStart(2,'0');document.getElementById('clk').textContent=q(d.getHours())+':'+q(d.getMinutes())+':'+q(d.getSeconds());document.getElementById('hl').textContent=cloud?'● EN LÍNEA':'○ LOCAL';document.getElementById('cnt').textContent='NODOS '+Object.values(S.reg).filter(r=>r.confirmedAt||r.arrivedAt).length+'/'+guests.length;updateCD()},500);
 rebuild();render();requestAnimationFrame(frame);
 </script>
