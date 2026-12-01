@@ -80,7 +80,7 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
 #cred{position:fixed;inset:0;z-index:15;background:#000;display:none;opacity:1;transition:opacity 1.2s ease;overflow:hidden}#cred.on{display:block}
 .cphoto{position:absolute;left:0;top:0;bottom:0;width:56%;display:flex;align-items:center;justify-content:center;background:#000}
 .cframe{position:relative;overflow:hidden;aspect-ratio:4/3;width:min(90%,calc(72vh * 1.3333));background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 70px rgba(0,0,0,.85)}
-.cp{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease;filter:contrast(1.08) saturate(1.18)}.cp.kb{animation:kb 3.8s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cp{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1s ease;filter:contrast(1.08) saturate(1.18)}.cp.kb{animation:kb 5.8s ease-out forwards}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 .cvig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.72));pointer-events:none}
 .cgrain{position:absolute;inset:-20%;opacity:.16;mix-blend-mode:overlay;pointer-events:none;animation:gr .5s steps(4) infinite}@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}100%{transform:translate(3%,3%)}}
 .cfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.cfl.go{animation:cfl .28s ease-out}@keyframes cfl{0%{opacity:.34}100%{opacity:0}}
@@ -88,7 +88,8 @@ textarea{min-height:240px;font-size:13px;font-family:ui-monospace,Menlo,monospac
 .cscroll{position:absolute;left:0;right:0;top:0;padding:0 22px;text-align:center;will-change:transform}
 .ctitle{margin:0 0 90px}.ctitle b{display:block;font:700 clamp(28px,4.4vw,54px) "Cinzel",serif;letter-spacing:.1em;color:#f0b45a;text-shadow:0 0 30px rgba(240,180,90,.55)}.ctitle small{display:block;margin-top:14px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.3em;color:#b3a58c}
 .csec{font:700 12px "Cinzel",serif;letter-spacing:.34em;color:#f0b45a;margin:78px 0 38px;line-height:1.7}
-.cit{margin:0 0 66px}.cit small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#b3a58c;text-transform:uppercase;line-height:1.6}.cit b{display:block;margin-top:7px;font:700 clamp(17px,2.9vw,28px) "Cinzel",serif;letter-spacing:.2em;line-height:1.55;color:#f5eee0;text-transform:uppercase}.cit i{display:block;margin-top:9px;font:italic 400 15px "Jost",sans-serif;letter-spacing:.16em;color:#f0b45a}
+.cit{margin:0 0 66px}.cit small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.2em;color:#b3a58c;text-transform:uppercase;line-height:1.6}.cit b{display:block;margin-top:7px;font:700 clamp(17px,2.9vw,28px) "Cinzel",serif;letter-spacing:.2em;line-height:1.55;color:#f5eee0;text-transform:uppercase}.cit i.cx{color:#b3a58c;font-size:14px;letter-spacing:.14em;margin-top:6px}
+.cit i{display:block;margin-top:9px;font:italic 400 15px "Jost",sans-serif;letter-spacing:.16em;color:#f0b45a}
 .cfine{margin:84px 0 70px;font:400 11px "IBM Plex Mono",monospace;letter-spacing:.16em;line-height:2;color:#8f8470}
 .cdir{margin:30px 0 140px}.cdir small{display:block;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.4em;color:#b3a58c}.cdir b{display:block;margin-top:16px;font:700 clamp(46px,9vw,96px) "Cinzel",serif;letter-spacing:.12em;color:#fff;text-shadow:0 0 34px #f0b45a,0 0 90px rgba(240,180,90,.6)}
 #cskip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:3;padding:8px 12px;background:rgba(8,8,8,.6);border:1px solid var(--line);color:var(--cy);font:600 10px "Cinzel",serif;letter-spacing:.16em;border-radius:0}
@@ -702,7 +703,11 @@ function subEvento(fsd){const col=fsd.collection('evento');cloudEv=col;
 const credWanted=()=>document.documentElement.classList.contains('credits');   // se activa solo desde el 29 de nov, 6 a. m. (hora de Colombia), o con #creditos (ver el script del <head>)
 const CRD={on:false,raf:0,timer:0,t0:0,y0:0,photos:[],pi:0,layer:0};
 let CS=null;const AFTER=[];function afterCredits(fn){if(document.documentElement.classList.contains('credits'))AFTER.push(fn);else fn()}
-const CREDITS_LIST={went:[],far:[],miss:[]};   // opcional: nombres o apodos, en el orden en que quieres que salgan (si lo llenas, manda sobre Firebase)
+const CREDITS_LIST={
+  went:['Juan Sebastián Morales','Santiago Heredia Jiménez','Sergio Serrano','Sergio Martínez','Tomás Gómez','Katalina Muñoz','Santiago Moreno Rozo','Juan David Martínez','Daniel Moreno Bonilla','Karen Ortiz Trigos','Valentina Robledo Jiménez'],
+  far:['Sergio Aldana','Daniel Ariza','Daniel Urrea','Angie Paola Gómez'],
+  miss:['Mateo','Cindy López','Andrés Felipe Caballero','Jorge Ardila']};
+const CREDITS_EXTRA={'valentina robledo':'y su amiga','juan david martinez':'y su amigo'};   // línea extra debajo de un nombre   // opcional: nombres o apodos, en el orden en que quieres que salgan (si lo llenas, manda sobre Firebase)
 function credBuild(){const reg=S.reg,has=Object.keys(reg).some(k=>reg[k]&&(reg[k].confirmedAt||reg[k].declinedAt||reg[k].arrivedAt));
   const went=[],far=[],miss=[];
   guests.forEach((g,i)=>{const r=has?(reg[g.id]||{}):(i%7===5?{declinedAt:1}:i%9===8?{}:{confirmedAt:1000+i,arrivedAt:i%2?2000+i:null});   // sin registros (vista previa): datos de ejemplo
@@ -711,11 +716,11 @@ function credBuild(){const reg=S.reg,has=Object.keys(reg).some(k=>reg[k]&&(reg[k
   const L=CREDITS_LIST;
   if(L.went.length||L.far.length||L.miss.length){const pick=a=>a.map(x=>{const f=findGuests(x)[0];return f?f.g:{name:x,aliases:[]}});went.length=far.length=miss.length=0;pick(L.went).forEach(g=>went.push({g}));pick(L.far).forEach(g=>far.push(g));pick(L.miss).forEach(g=>miss.push(g))}
   else if(!has){went.length=far.length=miss.length=0;guests.forEach(g=>went.push({g}))}
-  const it=g=>`<div class="cit"><b>${esc(g.name)}</b>${g.aliases&&g.aliases[0]?`<i>“${esc(g.aliases[0])}”</i>`:''}</div>`;
+  const it=g=>{const nn=norm(g.name),ex=Object.keys(CREDITS_EXTRA).find(k=>nn.includes(k));return `<div class="cit"><b>${esc(g.name)}</b>${g.aliases&&g.aliases[0]?`<i>“${esc(g.aliases[0])}”</i>`:''}${ex?`<i class="cx">${esc(CREDITS_EXTRA[ex])}</i>`:''}</div>`};
   let h='<div class="ctitle"><b>PROYECTO X</b><small>28 DE NOVIEMBRE DE 2026</small></div>';
   if(went.length){h+='<div class="csec">PROTAGONIZADA POR</div>'+went.map(w=>it(w.g)).join('')}
-  if(far.length){h+='<div class="csec">CON LA PARTICIPACIÓN ESPECIAL,<br>A DISTANCIA, DE</div>'+far.map(it).join('')}
-  if(miss.length){h+='<div class="csec">SE BUSCA</div>'+miss.map(it).join('')}
+  if(far.length){h+='<div class="csec">ACOMPAÑANDO<br>DESDE LA DISTANCIA</div>'+far.map(it).join('')}
+  if(miss.length){h+='<div class="csec">ÚLTIMA VEZ VISTOS<br>NO ASISTIERON</div>'+miss.map(it).join('')}
   h+='<div class="cdir"><small>DIRIGIDA POR</small><b>JULIÁN</b></div>';return h}
 function credPlaceholders(){return Array.from({length:10},(_,i)=>{const c=document.createElement('canvas');c.width=800;c.height=600;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,800,600);gr.addColorStop(0,'hsl('+(i*37%360)+',55%,22%)');gr.addColorStop(1,'hsl('+((i*37+70)%360)+',60%,10%)');g.fillStyle=gr;g.fillRect(0,0,800,600);
   g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.arc(300+i*18,300,120,0,7);g.arc(520-i*12,330,95,0,7);g.fill();return c.toDataURL('image/jpeg',.8)})}
@@ -729,19 +734,26 @@ function credPhotoShow(){if(!CRD.photos.length)return;const url=CRD.photos[CRD.p
 function credSong(){if(CS)return CS;CS=new Audio('musica/creditos.mp3');CS.preload='auto';CS.volume=.9;CS.addEventListener('error',()=>{if(!CS.dataset.alt){CS.dataset.alt='1';CS.src='musica/credits.mp3'}else CS.dataset.bad='1'});return CS}
 async function startCredits(){if(CRD.on)return;CRD.on=true;document.documentElement.classList.add('credits');const el=document.getElementById('cred'),cs=document.getElementById('cs');
   document.getElementById('credpill').style.display='none';
-  const song=credSong();try{song.currentTime=0;song.volume=.9}catch(e){}song.play().catch(()=>{});
+  const song=credSong();try{song.currentTime=3;song.volume=.9}catch(e){}song.play().catch(()=>{});   // la canción arranca en el segundo 3
   const gc=document.createElement('canvas');gc.width=gc.height=96;const gx=gc.getContext('2d'),im=gx.createImageData(96,96);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}gx.putImageData(im,0,0);document.getElementById('cgr').style.backgroundImage='url('+gc.toDataURL()+')';
   for(let i=0;i<45&&!cloudSettled;i++)await new Promise(r=>setTimeout(r,100));   // espera la primera lectura de Firebase (máx. 3 s)
   await new Promise(r=>{if(song.readyState>=1||song.dataset.bad)r();else{song.addEventListener('loadedmetadata',r,{once:true});song.addEventListener('error',r,{once:true});setTimeout(r,2500)}});
   const ph=await credPhotos();CRD.photos=ph.length?ph:credPlaceholders();CRD.pi=0;
   cs.innerHTML=credBuild();el.style.opacity=1;el.classList.add('on');
   const ch=el.querySelector('.ctext').clientHeight,H=cs.scrollHeight,speed=24;   // velocidad fija (px/s): despacio y constante; la canción dura 1 minuto y los créditos siguen en silencio
-  CRD.t0=performance.now();CRD.y0=ch;
-  const step=now=>{if(!CRD.on)return;const y=CRD.y0-speed*(now-CRD.t0)/1000;cs.style.transform='translate3d(0,'+y+'px,0)';if(y<-H-30){endCredits();return}CRD.raf=requestAnimationFrame(step)};
-  CRD.raf=requestAnimationFrame(step);credPhotoShow();clearInterval(CRD.timer);CRD.timer=setInterval(credPhotoShow,3000)}
+  CRD.y0=ch;CRD.y=ch;CRD.last=performance.now();CRD.hold=0;CRD.k=1;
+  const sd=song.duration,total=H+ch,D=(isFinite(sd)&&sd>60)?Math.max(60,sd-3-2):total/24,spd=total/D;   // con canción: los créditos terminan junto a ella; sin canción: velocidad fija
+  const step=now=>{if(!CRD.on)return;const dt=Math.min(.1,(now-CRD.last)/1000);CRD.last=now;
+    CRD.k=now<CRD.hold?0:Math.min(1,CRD.k+dt/.6);   // si acabas de mover la rueda, se pausa el avance; luego vuelve a su velocidad normal poco a poco
+    CRD.y-=spd*CRD.k*dt;if(CRD.y>CRD.y0)CRD.y=CRD.y0;
+    cs.style.transform='translate3d(0,'+CRD.y+'px,0)';if(CRD.y<-H-30){endCredits();return}CRD.raf=requestAnimationFrame(step)};
+  CRD.mv=dy=>{CRD.y-=dy;if(CRD.y>CRD.y0)CRD.y=CRD.y0;CRD.hold=performance.now()+650;CRD.k=0};
+  CRD.raf=requestAnimationFrame(step);credPhotoShow();clearInterval(CRD.timer);CRD.timer=setInterval(credPhotoShow,5000)}
 function endCredits(){if(!CRD.on)return;CRD.on=false;cancelAnimationFrame(CRD.raf);clearInterval(CRD.timer);const el=document.getElementById('cred');el.style.opacity=0;
   if(CS){const f=setInterval(()=>{CS.volume=Math.max(0,CS.volume-.08);if(CS.volume<=.01){clearInterval(f);CS.pause()}},120)}
   setTimeout(()=>{if(CRD.on)return;el.classList.remove('on');document.documentElement.classList.remove('credits');document.getElementById('boot').classList.remove('out');document.getElementById('credpill').style.display='block';A.preload='auto';try{A.load()}catch(e){}AFTER.splice(0).forEach(f=>f());rebuild();refreshStats()},1250)}
+document.getElementById('cred').addEventListener('wheel',e=>{if(!CRD.on||!CRD.mv)return;e.preventDefault();CRD.mv((e.deltaMode===1?32:1)*e.deltaY*.9)},{passive:false});
+let crdTy=null;document.getElementById('cred').addEventListener('touchstart',e=>{crdTy=e.touches[0].clientY},{passive:true});document.getElementById('cred').addEventListener('touchmove',e=>{if(!CRD.on||!CRD.mv||crdTy==null)return;const y=e.touches[0].clientY;CRD.mv(crdTy-y);crdTy=y},{passive:true});document.getElementById('cred').addEventListener('touchend',()=>{crdTy=null},{passive:true});
 document.getElementById('cskip').onclick=endCredits;document.getElementById('credpill').onclick=startCredits;
 ['pointerup','click','touchend'].forEach(ev=>addEventListener(ev,()=>{if(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)CS.play().catch(()=>{})},{passive:true}));   // solo si el navegador bloqueó el sonido: el toque arranca la canción de los créditos, nada más
 setInterval(()=>{const h=document.getElementById('chint');if(h)h.style.display=(CRD.on&&CS&&CS.paused&&!CS.dataset.bad)?'block':'none'},600);
